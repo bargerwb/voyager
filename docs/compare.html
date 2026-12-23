@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Voyager · Compare the films</title>
+<style>
+:root {
+  color-scheme: dark;
+  --black:#0c0d0f; --white:#f5f1e5; --ink:#d4d4cd; --dim:#aaa9a4;
+  --rule:#353537; --gold:#f3cb84; --split:50%;
+  --serif:"Iowan Old Style","Baskerville","Palatino Linotype",Georgia,serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--black); color:var(--ink); font:16px/1.48 "Avenir Next","Segoe UI",sans-serif}
+main {width:min(92%,1380px); margin:auto; padding:clamp(15px,3vh,44px) 0 28px}
+h1,h2,p {margin:0}
+a {color:var(--gold); text-underline-offset:.23em; text-decoration-thickness:1px}
+a:hover {color:white}
+a,button,input,select {touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+button,select {color:var(--white); background:transparent; font:inherit; border:0; border-radius:0; cursor:pointer; padding:0}
+header,nav,.title,.tools,.stepper,.colophon,.left,.right,.position,.tag {display:flex; align-items:center}
+header,.tools,.stepper,.colophon,.position {justify-content:space-between}
+header {padding-bottom:clamp(14px,2.5vh,34px); border-bottom:1px solid var(--rule)}
+.title {gap:clamp(8px,1vw,18px)}
+.mark {width:clamp(50px,6vw,82px); color:var(--gold)}
+h1 {font:italic clamp(32px,3.25vw,55px)/1 var(--serif); color:var(--white); letter-spacing:-.055em}
+.tag, .position, .steps, .shot, .time, .colophon, .hint {font:12px/1.35 var(--mono); letter-spacing:.075em; text-transform:uppercase}
+.tag {margin-left:14px; color:var(--gold); gap:14px}
+.tag::before {content:""; height:1px; width:29px; background:currentColor; opacity:.7}
+nav {gap:clamp(14px,2.3vw,34px); font-size:15px}
+nav a {display:inline-flex; align-items:center; gap:7px; min-height:44px; text-decoration:none}
+nav a:first-child {color:var(--ink)}
+nav a:last-child {font-weight:600}
+.workbench {display:grid; grid-template-columns:minmax(0,2.85fr) minmax(275px,1fr); gap:clamp(28px,4.4vw,76px); align-items:end}
+.screen {min-width:0}
+.tools {min-height:60px; position:relative}
+.tools label {gap:8px; position:relative}
+.tools select {appearance:none; font-size:16px; padding:8px 22px 8px 0; width:100%; height:46px}
+.tools option {background:var(--black)}
+.tools label::after {content:"";width:7px;height:7px; border:solid var(--gold);border-width:0 1.5px 1.5px 0; transform:rotate(45deg);position:absolute;right:4px;top:16px;pointer-events:none}
+.right select {text-align:right; text-align-last:right}
+.hint {position:absolute;left:50%;transform:translateX(-50%); color:var(--dim); white-space:nowrap}
+.stage {aspect-ratio:16/9; overflow:hidden; position:relative; background:#020305; isolation:isolate}
+.stage:focus-within {outline:2px solid var(--gold); outline-offset:3px}
+.stage img {display:block; height:100%; width:100%; position:absolute; inset:0; pointer-events:none; user-select:none}
+#before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider {width:1px; position:absolute; inset:0 auto 0 var(--split); background:white; pointer-events:none; box-shadow:0 0 4px #1212129c}
+#divider svg {width:42px; position:absolute; left:0; top:50%; transform:translate(-50%,-50%);color:var(--white);filter:drop-shadow(0 2px 6px #09090955)}
+#split {width:100%;height:100%;margin:0;position:absolute;inset:0;appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#split::-webkit-slider-thumb {appearance:none; width:1px; height:100%}
+#split::-moz-range-thumb {width:1px; height:100%; border:0}
+article {display:flex; flex-direction:column; align-self:stretch; justify-content:center; min-width:0; padding-top:60px}
+.position {color:var(--gold);gap:8px}
+.position time {font-variant-numeric:tabular-nums}
+h2 {color:var(--white); font:normal clamp(34px,3.4vw,56px)/1.04 var(--serif); letter-spacing:-.036em; margin:clamp(16px,2.35vh,29px) 0 13px; text-wrap:balance}
+#note {font-size:clamp(16px,1.22vw,19px); line-height:1.54; max-width:43ch; text-wrap:pretty}
+#code {display:inline-block; overflow-wrap:anywhere; font:13px/1.5 var(--mono); margin:18px 0 6px}
+.stepper {border-top:1px solid var(--rule); margin-top:auto; padding-top:14px; gap:5px}
+.stepper button {min-width:52px; min-height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #545457}
+.stepper button:hover {color:var(--black); background:var(--gold);border-color:var(--gold)}
+.steps {color:var(--dim); white-space:nowrap}
+.steps strong {font-size:14px; color:var(--white)}
+.rail {margin:clamp(22px,3.8vh,48px) 0 0; display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:clamp(6px,1vw,18px)}
+.shot {position:relative; text-align:left; color:var(--dim); display:flex; flex-direction:column; gap:9px; letter-spacing:0}
+.shot img {width:100%; aspect-ratio:16/9; object-fit:cover; opacity:.69; display:block; transition:opacity .18s ease-out}
+.shot[aria-current],.shot:hover {color:var(--gold)}
+.shot[aria-current] img,.shot:hover img {opacity:1}
+.shot[aria-current] img {outline:2px solid var(--gold);outline-offset:2px}
+.shot[aria-current] .time::after {content:""; display:inline-block; background:var(--gold); width:5px;height:5px; border-radius:50%; margin:0 0 2px 7px}
+.colophon {margin-top:24px; padding-top:17px; border-top:1px solid var(--rule); gap:12px; flex-wrap:wrap; font-size:11px; color:var(--dim)}
+.colophon a {color:var(--ink)}
+@media (min-width:1001px) and (min-aspect-ratio:19/10) {main {max-width:max(1040px,149vh)}}
+@media (max-width:1000px) {
+  .workbench {display:block}
+  article {padding:23px 0 0;display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 28px}
+  .position {grid-area:1 / 1; justify-content:start; gap:20px}
+  h2 {margin:8px 0 0;grid-area:2 / 1}
+  .stepper {grid-area:1 / 2 / 3 / 3; gap:14px; padding-top:0; border:0; margin:0}
+  #note {max-width:65ch; margin:12px 0 0}
+  .copy {grid-area:3 / 1 / 4 / 3}
+  #code {margin-top:10px}
+  .tag {margin-left:2px}
+}
+@media (max-width:740px) {
+  main {width:92%}
+  .rail {grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  .hint,.tag,nav a:first-child {display:none}
+  .tools {min-height:51px}
+  .tools select {font-size:15px}
+  .position,.steps,.time {font-size:11px}
+  .steps {display:none}
+  .position {gap:11px}
+  .stepper {gap:6px}
+  .stepper button {min-width:44px}
+  article {gap:0 10px; padding-top:19px}
+  h2 {font-size:clamp(27px,7vw,36px)}
+  #note {font-size:15px}
+  #divider svg {width:35px}
+  .shot {gap:5px}
+  .colophon {font-size:10px}
+  nav {font-size:14px}
+}
+@media (max-width:420px) {
+  .position {grid-area:1 / 1 / 2 / 3}
+  .stepper {grid-area:2 / 2; margin-top:7px}
+  .mark {width:42px}
+}
+@media (prefers-reduced-motion:reduce) { * {transition:none !important} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title">
+      <svg class="mark" viewBox="0 0 86 53" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
+        <g transform="rotate(-19 43 26)">
+          <circle cx="43" cy="26" r="21"/><circle cx="43" cy="26" r="17"/><circle cx="43" cy="26" r="13"/>
+          <circle cx="43" cy="26" r="4" fill="currentColor"/>
+          <path d="M23 21C-18 24 1 35 43 35S104 24 63 21M4 29Q6 34 43 34T82 29"/>
+        </g>
+      </svg>
+      <h1>Voyager</h1><span class="tag">Frame study</span>
+    </div>
+    <nav aria-label="Project"><a href="https://github.com/bargerwb/voyager#readme">Source</a><a href="https://github.com/bargerwb/voyager/releases/tag/v1.0.0">Get the films <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <noscript>Enable JavaScript to compare the frames, or use the film link above.</noscript>
+  <div class="workbench">
+    <section class="screen" aria-label="Compare two editions">
+      <div class="tools">
+        <label class="left"><select id="left" aria-label="Left edition"></select></label>
+        <span class="hint">Drag to compare</span>
+        <label class="right"><select id="right" aria-label="Right edition"></select></label>
+      </div>
+      <div class="stage">
+        <img id="after" alt="">
+        <img id="before" alt="">
+        <span id="divider" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor">
+            <circle cx="22" cy="22" r="20.5" fill="#111217" fill-opacity=".88"/>
+            <path d="m17 16-6 6 6 6m10-12 6 6-6 6" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <input type="range" min="0" max="100" value="50" id="split" aria-label="Reveal left edition" aria-describedby="directions">
+      </div>
+    </section>
+    <article>
+      <div class="position"><time id="clock"></time><span id="number"></span></div>
+      <h2 id="title" aria-live="polite"></h2>
+      <div class="copy"><p id="note"></p><a id="code"></a></div>
+      <div class="stepper">
+        <button id="back" aria-label="Previous scene"><svg width="24" height="18" viewBox="0 0 24 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M23 9H2m8-8L2 9l8 8"/></svg></button>
+        <span class="steps"><strong id="index"></strong> / <span id="total"></span></span>
+        <button id="forward" aria-label="Next scene"><svg width="24" height="18" viewBox="0 0 24 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 9h21M14 1l8 8-8 8"/></svg></button>
+      </div>
+    </article>
+  </div>
+  <section id="rail" class="rail" aria-label="Choose a scene"></section>
+  <footer class="colophon"><span id="directions">Choose two editions. Drag the line or use the arrow keys.</span>
+    <a href="https://github.com/bargerwb/voyager/blob/main/docs/CREDITS.md">Music, imagery &amp; credits ↗</a>
+  </footer>
+</main>
+<script>
+'use strict';
+// The downloadable edition embeds only the 27 frame files, without a network dependency.
+const embedded = {};
+const scenes = [
+  ['needle', 257, 'First contact', 'A stylus touches the Golden Record. In Signal a single pulse spreads from the point of contact. Psychedelic carries the color past the rim and into the dark.', 'stylus.metal#L61-L78'],
+  ['record', 1621, 'One turn', 'It takes 3.6 seconds to play one revolution. The disc keeps its own time while the light follows the music. Look for the second set of rings forming over the grooves.', 'record.metal#L45-L75'],
+  ['departure', 2608, 'Leaving Earth', 'Look just above the night side of Earth. Signal curls an aurora around the edge of the planet. In Psychedelic the same green light spills into the space between Earth and the Moon.', 'sourceLight.metal#L55-L103'],
+  ['jupiter', 3487, 'A close pass', 'Follow the boom across Jupiter to the dish. In Signal, a blue curtain hangs beneath the Great Red Spot. In Psychedelic, the red of the storm travels all the way out to the antenna.', 'worlds.metal#L36-L86'],
+  ['pele', 4890, 'A moving volcano', 'An early plume hung in space as Io turned underneath it. Now the vent, the hot surface and the particles all start at one point on the rotating map. Look for the red thread at the base of the plume.', 'edit.py#L19-L44'],
+  ['saturn', 6076, 'The rings', 'A bass hit runs through the ice. Signal follows the curve of the rings. Psychedelic folds them back across themselves until Saturn looks like a spinning record again.', 'worlds.metal#L250-L279'],
+  ['turn', 8443, 'The turn home', 'The harp comes forward as Voyager turns toward the Sun. Notes catch the dish one at a time. In a few seconds the effects will fall away to leave the actual photograph of Earth.', 'performance.py#L75-L100'],
+  ['crossing', 10705, 'Two departures', 'Orange traces Voyager 1. Blue traces Voyager 2. The paths come from flight data. The luminous shell is a way to draw an invisible boundary in the solar wind.', 'trails.py#L8-L26'],
+  ['radio', 11252, 'Out into the dark', 'The ripple that began under the needle is back, this time lifting off the antenna. Switch to Signal and follow it up the frame. The spacecraft is about to become a musical instrument.', 'field.metal#L13-L67']
+];
+const editions = ['Classic','Signal','Psychedelic'];
+const byId = id => document.getElementById(id);
+const left = byId('left'), right = byId('right'), split = byId('split');
+const two = n => String(n).padStart(2,'0');
+const stamp = n => {
+  const ms = Math.round(n * 1001 / 60);
+  return two(Math.floor(ms/60000)) + ':' + two(Math.floor(ms/1000)%60) + '.' + String(ms%1000).padStart(3,'0');
+};
+const plate = (slug, edition) => {
+  const key = slug + '-' + edition.toLowerCase();
+  return embedded[key] || 'frames/' + key + '.jpg';
+};
+let position = 3;
+function reveal() {
+  split.setAttribute('aria-valuetext', split.value + '% ' + left.value + ', ' + (100 - split.value) + '% ' + right.value);
+  document.documentElement.style.setProperty('--split',split.value + '%');
+}
+function pictures() {
+  const [slug,,title] = scenes[position];
+  for (const [id,cut] of [['before',left.value],['after',right.value]]) {
+    const image = byId(id);
+    image.src = plate(slug,cut);
+    image.alt = title + ' · ' + cut;
+  }
+  reveal();
+}
+for (const select of [left,right]) {
+  for (const name of editions) select.add(new Option(name,name));
+  select.value = select === left ? 'Signal' : 'Psychedelic';
+  select.dataset.last = select.value;
+  select.addEventListener('change', () => {
+    const other = select === left ? right : left;
+    if (other.value === select.value) other.value = select.dataset.last;
+    for (const field of [left,right]) field.dataset.last = field.value;
+    pictures();
+  });
+}
+const shots = scenes.map(([slug,frame,title],i) => {
+  const button = document.createElement('button');
+  const img = document.createElement('img');
+  const time = document.createElement('span');
+  img.src = plate(slug,'Signal');
+  img.alt = '';
+  time.textContent = stamp(frame).slice(0,5);
+  time.className = 'time';
+  button.className = 'shot';
+  button.type = 'button';
+  button.title = title;
+  button.setAttribute('aria-label', title + ', ' + time.textContent);
+  button.addEventListener('click', () => choose(i));
+  button.append(img,time);
+  byId('rail').append(button);
+  return button;
+});
+function choose(i) {
+  position = (i + scenes.length) % scenes.length;
+  const [,frame,title,note,source] = scenes[position];
+  const seconds = frame * 1001 / 60000;
+  byId('clock').dateTime = 'PT' + seconds.toFixed(3) + 'S';
+  byId('clock').textContent = stamp(frame);
+  byId('number').textContent = 'Frame ' + String(frame).padStart(5,'0');
+  byId('title').textContent = title;
+  byId('note').textContent = note;
+  byId('code').textContent = source.split('#')[0] + ' ↗';
+  byId('code').href = 'https://github.com/bargerwb/voyager/blob/v1.0.0/src/' + (source.includes('.metal#') ? 'shaders/' : '') + source;
+  byId('index').textContent = two(position+1);
+  shots.forEach((button,n) => {
+    if (n===position) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  });
+  pictures();
+}
+byId('back').addEventListener('click',() => choose(position-1));
+byId('forward').addEventListener('click',() => choose(position+1));
+byId('total').textContent = two(scenes.length);
+split.addEventListener('input',reveal);
+document.addEventListener('keydown',event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select,input')) return;
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  choose(position + (event.key==='ArrowRight' ? 1 : -1));
+  if (event.target.matches('.shot')) shots[position].focus({preventScroll:true});
+});
+choose(position);
+</script>
+</body>
+</html>

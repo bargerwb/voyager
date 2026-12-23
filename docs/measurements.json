@@ -1,0 +1,146 @@
+{
+  "clock": {
+    "fps": "60000/1001",
+    "bpm": 119.88011988011988,
+    "beat": 0.15015,
+    "duration": 227.88064583333335,
+    "grid_fit": {
+      "samples": 421,
+      "median_error_ms": 2.25
+    }
+  },
+  "signal_and_psychedelic": {
+    "shots": 35,
+    "frames": 13660,
+    "exposures": 50529,
+    "stage": "first active shutter sample, before effect attack and decay",
+    "events": {
+      "low": {
+        "count": 397,
+        "median_ms": 7.6497,
+        "max_abs_ms": 13.4509
+      },
+      "back": {
+        "count": 164,
+        "median_ms": 6.4948,
+        "max_abs_ms": 10.537
+      },
+      "top": {
+        "count": 833,
+        "median_ms": 2.1741,
+        "max_abs_ms": 13.0191
+      },
+      "note": {
+        "count": 1261,
+        "median_ms": 2.1533,
+        "max_abs_ms": 13.4509
+      }
+    },
+    "harp_notes_matched": 80
+  },
+  "pele_registration": {
+    "start_frame": 4569,
+    "end_frame": 4988,
+    "tested": 420,
+    "max_surface_offset_texels": 0.0005093334773550481,
+    "height_in_globe_diameters": 0.08235152065753937
+  },
+  "signal_4k_mac_playback": {
+    "presented": 13660,
+    "nativeStalls": 0,
+    "maxWallGap": 0.02053
+  },
+  "all_six_decoded_audio_tracks_match": true,
+  "files": {
+    "Voyager-HD.mp4": {
+      "bytes": 372386419,
+      "picture": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 6830,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    },
+    "Voyager-4K.mp4": {
+      "bytes": 1559430526,
+      "picture": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 13660,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    },
+    "Voyager-Signal-HD.mp4": {
+      "bytes": 436165991,
+      "picture": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 6830,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    },
+    "Voyager-Signal-4K.mp4": {
+      "bytes": 1727077691,
+      "picture": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 13660,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    },
+    "Voyager-Psychedelic-HD.mp4": {
+      "bytes": 582946999,
+      "picture": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 6830,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    },
+    "Voyager-Psychedelic-4K.mp4": {
+      "bytes": 1918510856,
+      "picture": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 13660,
+        "peak_timestamp_error_seconds": 0.0
+      },
+      "stereo": {
+        "maximum_lag_samples": 0,
+        "lowest_correlation": 0.998739,
+        "loudness_LUFS": -15.7,
+        "true_peak_dBTP": -1.3
+      }
+    }
+  }
+}
